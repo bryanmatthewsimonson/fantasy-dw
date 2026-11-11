@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: fct_player_week
+    description: One row per offensive player per regular-season week, scored with league rules.
+    columns:
+      - name: player_week_key
+        data_tests: [unique, not_null]
+      - name: position
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['QB', 'RB', 'WR', 'TE']
+      - name: league_points
+        data_tests: [not_null]

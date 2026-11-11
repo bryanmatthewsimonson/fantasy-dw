@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: raw
+    database: fantasy
+    schema: raw
+    tables:
+      - name: player_week
+      - name: snap_counts
+      - name: injuries
+      - name: schedules
+      - name: players
+      - name: espn_league_snapshot

@@ -1,0 +1,32 @@
+name: fantasy_dw
+version: "1.0.0"
+profile: fantasy_dw
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+vars:
+  season: 2026
+  my_team_id: 2        # Sweaty Palms
+  # ESPN default PPR scoring; edit to match your league's mSettings
+  pts_pass_yd: 0.04
+  pts_pass_td: 4
+  pts_int: -2
+  pts_rush_rec_yd: 0.1
+  pts_rush_rec_td: 6
+  pts_reception: 1
+  pts_two_pt: 2
+  pts_fumble_lost: -2
+
+models:
+  fantasy_dw:
+    staging:
+      +schema: staging
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
